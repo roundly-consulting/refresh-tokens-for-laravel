@@ -1,0 +1,83 @@
+{
+    "hash": {
+        "plaintext": "rt_fixed_plaintext_for_at_rest_parity_0123456789",
+        "pepper": "pepper-  verbatim  ",
+        "algorithms": [
+            "sha256",
+            "sha384",
+            "sha512"
+        ],
+        "digests": {
+            "sha256": {
+                "plain": "e36e7ca16c14b0a28ea420fb3725f6ed2b65c7594022d60d98da1bebc002dce2",
+                "peppered": "cd9e62b239037d9bebf7abc251e0a88aec59a1a5ceed564d10bfc76b08aa6b6f"
+            },
+            "sha384": {
+                "plain": "505d869dd05686336f969fceb1ff408fe8aa6ab29797acff3a5b837fa7f16b9e24854f554c27112f18a1c0fa02c6623c",
+                "peppered": "7006707458fee1a4f207aeed6cebcb3b7fcdf05542ce204562aea75a05620d4f28d0e16029344df2810256af42bab5c1"
+            },
+            "sha512": {
+                "plain": "ef9dff940402eb0571f4677efa1076148aea63785c62a263224bd4661445347d98ef813587741bc63d2137bdca43e90170aceee0a3ff4c40062dfee708b4d027",
+                "peppered": "a80e7a14eea116cc0117551af2f6881a507e0f4b1ee1cc420464dee1cd35d32206e68e78ccba24305dd5e6739ab3076994aa625df672553f7e771a91984b6419"
+            }
+        }
+    },
+    "token": {
+        "default_length": 64,
+        "generated_length": 64,
+        "minimum_length": 32,
+        "maximum_length": 4096,
+        "crypto_minimum_length": 32,
+        "access_reference_max_bytes": 64
+    },
+    "enums": {
+        "revocation_reason": [
+            "rotated",
+            "logout",
+            "logout_all",
+            "reuse_detected",
+            "expired",
+            "manual",
+            "credentials_changed",
+            "account_disabled",
+            "session_limit",
+            "security"
+        ],
+        "device_type": [
+            "desktop",
+            "mobile",
+            "tablet",
+            "bot",
+            "unknown"
+        ],
+        "redemption_failure": [
+            "none",
+            "superseded",
+            "refused"
+        ]
+    },
+    "errors": {
+        "unsupported_algorithm": "Unsupported refresh-tokens hash algorithm [md5]. Allowed: sha256, sha384, sha512.",
+        "token_length_too_short": "refresh-tokens token_length [16] is below the minimum of 32.",
+        "token_length_too_long": "refresh-tokens token_length [5000] is above the maximum of 4096.",
+        "invalid_ttl": "refresh-tokens issue ttl [0] must be at least 1 second.",
+        "invalid_absolute_ttl": "refresh-tokens issue absoluteTtl [-1] must be 0 (uncapped) or more seconds.",
+        "access_reference_too_long": "refresh-tokens accessReference [65 bytes] exceeds the 64-byte access_reference column.",
+        "invalid_prune_window": "refresh-tokens prune window [0] must be at least 1 day(s) to preserve reuse-detection evidence.",
+        "not_a_string": "refresh-tokens config [refresh-tokens.table] must be a non-blank string, '   ' given.",
+        "family_unknown_for_owner": "No live refresh-token family [0190a5c4-1111-7000-8000-000000000001] exists for the given owner.",
+        "family_reuse_revoked": "Refresh-token family [0190a5c4-1111-7000-8000-000000000001] was revoked by reuse detection and cannot be extended.",
+        "family_ended": "Refresh-token family [0190a5c4-1111-7000-8000-000000000001] was ended by a revoke and cannot be extended.",
+        "family_expired": "Refresh-token family [0190a5c4-1111-7000-8000-000000000001] has expired and cannot be extended.",
+        "family_malformed": "Refresh-token family id [not-a-uuid] is not a valid UUID.",
+        "family_already_exists": "Refresh-token family [0190a5c4-1111-7000-8000-000000000001] already exists and cannot be rooted again.",
+        "family_ambiguous": "An issue may inherit a familyId or root a newFamilyId, not both.",
+        "session_not_found": "No refresh-token session found for id [42]."
+    },
+    "prune": {
+        "minimum_days": 1,
+        "default_days": 30,
+        "invalid_days_option": "The --days option must be an integer of at least 1 to preserve reuse-detection evidence.",
+        "pruned": "Pruned 0 refresh token(s)."
+    }
+}
