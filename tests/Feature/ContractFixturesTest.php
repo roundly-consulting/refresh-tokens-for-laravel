@@ -106,11 +106,12 @@ it('matches the wire contract fixture', function (): void {
 
     config()->set('refresh-tokens.hash.algo', 'sha256');
 
-    // Whitespace-looking peppers: PHP's trim() strips only " \t\n\r\0\x0B", so a pepper made of
-    // NBSP, an em space or a form feed is a real pepper, while one made of PHP's set is none.
+    // Whitespace-looking peppers: trim() strips only " \t\n\r\0\x0B", so a pepper made of NBSP
+    // or an em space is a real pepper, while one made of that set is none. A form feed is left
+    // out: PHP 8.6's trim() strips it too, so its answer depends on the PHP version.
     $blankLike = [];
 
-    foreach (["\u{00A0}\u{2003}\u{00A0}", "\x0C", " \t\n\r\0\x0B", "\0"] as $candidate) {
+    foreach (["\u{00A0}\u{2003}\u{00A0}", " \t\n\r\0\x0B", "\0"] as $candidate) {
         config()->set('refresh-tokens.hash.key', $candidate);
         $blankLike[] = ['pepper' => $candidate, 'sha256' => (new TokenHasher)->hash($plaintext)];
     }

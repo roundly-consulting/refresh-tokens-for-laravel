@@ -27,10 +27,6 @@
                 "sha256": "3572d6d243e65d75a4890cfaf05e2a16a38aaaad09835e6630af745881fe451f"
             },
             {
-                "pepper": "\f",
-                "sha256": "7025e103873e91c42842bc16cef2027de646f7975d1ae70ef23e60b977fa38f1"
-            },
-            {
                 "pepper": " \t\n\r\u0000\u000b",
                 "sha256": "e36e7ca16c14b0a28ea420fb3725f6ed2b65c7594022d60d98da1bebc002dce2"
             },
