@@ -31,7 +31,7 @@ final readonly class IssueGuard
     /**
      * @throws InvalidTokenConfigurationException
      */
-    public function assertCanIssue(?int $ttl, ?int $absoluteTtl, #[SensitiveParameter] ?string $accessReference): void
+    public function assertCanIssue(?int $ttl, ?int $absoluteTtl, #[SensitiveParameter] ?string $accessReference, ?string $ipAddress = null): void
     {
         if ($ttl !== null && $ttl < 1) {
             throw InvalidTokenConfigurationException::invalidTtl($ttl);
@@ -47,6 +47,15 @@ final readonly class IssueGuard
             throw InvalidTokenConfigurationException::accessReferenceTooLong(
                 strlen($accessReference),
                 RefreshTokenBlueprint::ACCESS_REFERENCE_LENGTH,
+            );
+        }
+
+        // A raw forwarded-for chain would fail the insert on Postgres and strict MySQL — after a
+        // rotation's claim, spending the token with no replacement.
+        if ($ipAddress !== null && strlen($ipAddress) > RefreshTokenBlueprint::IP_ADDRESS_LENGTH) {
+            throw InvalidTokenConfigurationException::ipAddressTooLong(
+                strlen($ipAddress),
+                RefreshTokenBlueprint::IP_ADDRESS_LENGTH,
             );
         }
 

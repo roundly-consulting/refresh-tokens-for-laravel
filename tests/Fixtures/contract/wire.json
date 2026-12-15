@@ -77,6 +77,7 @@
         "invalid_ttl": "refresh-tokens issue ttl [0] must be at least 1 second.",
         "invalid_absolute_ttl": "refresh-tokens issue absoluteTtl [-1] must be 0 (uncapped) or more seconds.",
         "access_reference_too_long": "refresh-tokens accessReference [65 bytes] exceeds the 64-byte access_reference column.",
+        "ip_address_too_long": "refresh-tokens ipAddress [46 bytes] exceeds the 45-byte ip_address column.",
         "invalid_prune_window": "refresh-tokens prune window [0] must be at least 1 day(s) to preserve reuse-detection evidence.",
         "not_a_string": "refresh-tokens config [refresh-tokens.table] must be a non-blank string, '   ' given.",
         "family_unknown_for_owner": "No live refresh-token family [0190a5c4-1111-7000-8000-000000000001] exists for the given owner.",

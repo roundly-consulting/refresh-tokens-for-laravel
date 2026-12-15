@@ -37,7 +37,7 @@ final readonly class RotateRefreshTokenAction
     {
         // The redeem's claim is never rolled back, so everything the issue would refuse
         // without a query is refused first: the presented token stays usable.
-        $this->guard->assertCanIssue($context?->ttl, null, $context?->accessReference);
+        $this->guard->assertCanIssue($context?->ttl, null, $context?->accessReference, $context?->ipAddress);
 
         $result = $this->redeem->execute($plain, $context?->ownerType);
 

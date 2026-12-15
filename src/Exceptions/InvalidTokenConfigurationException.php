@@ -70,6 +70,15 @@ final class InvalidTokenConfigurationException extends RefreshTokenException
         ));
     }
 
+    public static function ipAddressTooLong(int $length, int $maximum): self
+    {
+        return new self(sprintf(
+            'refresh-tokens ipAddress [%d bytes] exceeds the %d-byte ip_address column.',
+            $length,
+            $maximum,
+        ));
+    }
+
     public static function invalidPruneWindow(int $days, int $minimum): self
     {
         return new self(sprintf(

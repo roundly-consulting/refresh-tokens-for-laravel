@@ -6,6 +6,10 @@ All notable changes to `refresh-tokens-for-laravel` are documented in this file.
 
 ## Unreleased
 
+### Fixed
+
+- `issue()` and `rotate()` refuse an `ipAddress` longer than the 45-byte `ip_address` column before any query, so a rotation never spends the presented token on an insert that fails.
+
 ## 2.1.0 - 2026-11-23
 
 ### Added

@@ -279,3 +279,12 @@ it('rejects a caller-chosen family id another owner rooted between its check and
     Event::assertDispatchedTimes(RefreshTokenIssued::class, 1);
     Event::assertDispatched(RefreshTokenIssued::class, fn (RefreshTokenIssued $e): bool => $e->ownerId === $bob->id);
 });
+
+it('refuses an ip address longer than the 45-byte ip_address column before any query', function (): void {
+    $user = User::factory()->create();
+
+    expect(fn () => RefreshTokens::issue($user, new IssueContext(ipAddress: str_repeat('1', 46))))
+        ->toThrow(InvalidTokenConfigurationException::class, 'refresh-tokens ipAddress [46 bytes] exceeds the 45-byte ip_address column.');
+
+    expect(RefreshTokens::issue($user, new IssueContext(ipAddress: str_repeat('1', 45)))->token->ip_address)->toBe(str_repeat('1', 45));
+});

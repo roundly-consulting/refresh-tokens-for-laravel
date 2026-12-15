@@ -161,7 +161,7 @@ final readonly class IssueRefreshTokenAction
             throw InvalidTokenFamilyException::ambiguous();
         }
 
-        $this->guard->assertCanIssue($context->ttl, $context->absoluteTtl, $context->accessReference);
+        $this->guard->assertCanIssue($context->ttl, $context->absoluteTtl, $context->accessReference, $context->ipAddress);
     }
 
     /**

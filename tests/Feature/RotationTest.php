@@ -321,4 +321,5 @@ it('raises an input or config error before spending the presented token', functi
     'absolute_ttl config not an integer' => [null, ['refresh-tokens.absolute_ttl' => 'five']],
     'token_length config below the minimum' => [null, ['refresh-tokens.token_length' => 10]],
     'access reference over 64 bytes' => [new RotationContext(accessReference: str_repeat('x', 65)), []],
+    'ip address over 45 bytes' => [new RotationContext(ipAddress: str_repeat('1', 46)), []],
 ]);

@@ -26,6 +26,12 @@ final class RefreshTokenBlueprint
      */
     public const int ACCESS_REFERENCE_LENGTH = 64;
 
+    /**
+     * The width of `ip_address` (an IPv6 address in its longest text form). `issue()` and
+     * `rotate()` refuse a longer one before any query.
+     */
+    public const int IP_ADDRESS_LENGTH = 45;
+
     public static function columns(Blueprint $table, KeyType $keyType = KeyType::BigInt): void
     {
         $table->id();
@@ -49,7 +55,7 @@ final class RefreshTokenBlueprint
         $table->string('country')->nullable();
         $table->string('city')->nullable();
         $table->string('country_code')->nullable();
-        $table->string('ip_address', 45)->nullable();
+        $table->string('ip_address', self::IP_ADDRESS_LENGTH)->nullable();
 
         self::addSessionColumns($table);
 

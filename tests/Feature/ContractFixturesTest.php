@@ -153,6 +153,7 @@ it('matches the wire contract fixture', function (): void {
             'invalid_ttl' => InvalidTokenConfigurationException::invalidTtl(0)->getMessage(),
             'invalid_absolute_ttl' => InvalidTokenConfigurationException::invalidAbsoluteTtl(-1)->getMessage(),
             'access_reference_too_long' => InvalidTokenConfigurationException::accessReferenceTooLong(65, RefreshTokenBlueprint::ACCESS_REFERENCE_LENGTH)->getMessage(),
+            'ip_address_too_long' => InvalidTokenConfigurationException::ipAddressTooLong(46, RefreshTokenBlueprint::IP_ADDRESS_LENGTH)->getMessage(),
             'invalid_prune_window' => InvalidTokenConfigurationException::invalidPruneWindow(0, 1)->getMessage(),
             'not_a_string' => InvalidTokenConfigurationException::notAString('refresh-tokens.table', '   ')->getMessage(),
             'family_unknown_for_owner' => InvalidTokenFamilyException::unknownForOwner('0190a5c4-1111-7000-8000-000000000001')->getMessage(),
