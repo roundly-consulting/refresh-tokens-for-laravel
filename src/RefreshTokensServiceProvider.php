@@ -114,6 +114,6 @@ final class RefreshTokensServiceProvider extends PackageServiceProvider
     {
         $key = config('refresh-tokens.hash.key');
 
-        return is_string($key) && trim($key) !== '';
+        return is_string($key) && ! TokenHasher::isBlank($key);
     }
 }

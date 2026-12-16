@@ -117,6 +117,8 @@ final class TokenHasher
             : throw InvalidTokenConfigurationException::unsupportedAlgorithm($algo, self::allowedAlgorithms());
     }
 
+    private const string BLANK_CHARACTERS = " \t\n\r\0\x0B";
+
     private function key(): ?string
     {
         $key = config('refresh-tokens.hash.key');
@@ -128,7 +130,19 @@ final class TokenHasher
             throw InvalidTokenConfigurationException::notAString('refresh-tokens.hash.key', $key);
         }
 
-        return $key !== null && trim($key) !== '' ? $key : null;
+        return $key !== null && ! self::isBlank($key) ? $key : null;
+    }
+
+    /**
+     * Whether a configured pepper is blank: empty or only " \t\n\r\0\x0B". The set is pinned
+     * rather than trim()'s default, which also strips a form feed on newer PHP, so one pepper
+     * means the same on every PHP version and in the Rust twin (owner Q8).
+     *
+     * @internal
+     */
+    public static function isBlank(string $key): bool
+    {
+        return trim($key, self::BLANK_CHARACTERS) === '';
     }
 
     /**

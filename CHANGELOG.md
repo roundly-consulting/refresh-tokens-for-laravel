@@ -9,6 +9,7 @@ All notable changes to `refresh-tokens-for-laravel` are documented in this file.
 ### Fixed
 
 - `issue()` and `rotate()` refuse an `ipAddress` longer than the 45-byte `ip_address` column before any query, so a rotation never spends the presented token on an insert that fails.
+- The blank-pepper check is pinned to `" \t\n\r\0\x0B"`: PHP 8.6's `trim()` also strips a form feed, so a form-feed `hash.key` turned into "no pepper" (and `about` reported it `MISSING`) on 8.6 only. It is a pepper on every PHP version again, as in the Rust twin.
 
 ## 2.1.0 - 2026-11-23
 

@@ -166,3 +166,11 @@ it('reads a numeric-string rotation grace in about', function (): void {
 
     expect(Artisan::output())->toMatch('/Rotation grace\W+45s/');
 });
+
+it('reports a form-feed pepper as set on every PHP version', function (): void {
+    config()->set('refresh-tokens.hash.key', "\x0C");
+
+    Artisan::call('about', ['--only' => 'refresh-tokens']);
+
+    expect(Artisan::output())->toMatch('/Hash pepper\W+SET/');
+});

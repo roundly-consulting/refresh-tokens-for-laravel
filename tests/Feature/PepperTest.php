@@ -64,3 +64,21 @@ it('treats a whitespace-only pepper as no pepper', function (): void {
         ->toBe(hash('sha256', $new->plainText));
     expect(RefreshTokens::redeem($new->plainText))->toBeInstanceOf(RedemptionResult::class);
 });
+
+/**
+ * Owner Q8 (2026-12-16): newer PHP trim() also strips a form feed, so a form-feed pepper would
+ * be "no pepper" on one PHP version and a pepper on another (and in the Rust twin). The blank
+ * check is pinned to " \t\n\r\0\x0B" on every version: a form feed is a real pepper.
+ */
+it('treats a form-feed pepper as a pepper on every PHP version', function (string $pepper): void {
+    config()->set('refresh-tokens.hash.key', $pepper);
+    $user = User::factory()->create();
+
+    $new = RefreshTokens::issue($user, new IssueContext);
+
+    expect($new->token->token_hash)->toBe(hash_hmac('sha256', $new->plainText, $pepper));
+    expect(RefreshTokens::redeem($new->plainText))->toBeInstanceOf(RedemptionResult::class);
+})->with([
+    'form feed' => ["\x0C"],
+    'form feed in PHP whitespace' => [" \x0C\t"],
+]);
